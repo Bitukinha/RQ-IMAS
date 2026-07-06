@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import logoAsset from "@/assets/nutrimilho-logo.png.asset.json";
+import logoUrl from "@/assets/nutrimilho-logo.png";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -250,7 +250,7 @@ export function Dashboard() {
       return;
     }
     try {
-      await exportRecordsToPdf(sortedForExport, exportKpis, logoAsset.url);
+      await exportRecordsToPdf(sortedForExport, exportKpis, logoUrl);
       toast.success("PDF gerado");
     } catch {
       toast.error("Falha ao gerar PDF");
@@ -277,7 +277,7 @@ export function Dashboard() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
           <div className="flex items-center gap-4">
-            <img src={logoAsset.url} alt="Nutrimilho" className="h-10 w-auto" />
+            <img src={logoUrl} alt="Nutrimilho" className="h-10 w-auto" />
             <div className="hidden sm:block border-l border-border pl-4">
               <h1 className="text-base font-semibold leading-tight text-foreground">
                 Controle de Limpeza — Gaveta de Resíduos do Imã
