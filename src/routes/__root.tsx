@@ -10,6 +10,7 @@ import {
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import appIcon from "../assets/app-icon.png";
 
 function NotFoundComponent() {
   return (
@@ -85,6 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", type: "image/png", href: appIcon },
+      { rel: "apple-touch-icon", href: appIcon },
     ],
   }),
   shellComponent: RootShell,

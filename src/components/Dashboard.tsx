@@ -275,9 +275,9 @@ export function Dashboard() {
       <Toaster richColors position="top-right" />
       {/* Top brand bar */}
       <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-          <div className="flex items-center gap-4">
-            <img src={logoUrl} alt="Nutrimilho" className="h-10 w-auto" />
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <img src={logoUrl} alt="Nutrimilho" className="h-8 w-auto sm:h-10" />
             <div className="hidden sm:block border-l border-border pl-4">
               <h1 className="text-base font-semibold leading-tight text-foreground">
                 Controle de Limpeza — Gaveta de Resíduos do Imã
@@ -287,31 +287,33 @@ export function Dashboard() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" className="gap-2" onClick={handleExportPdf}>
               <FileText className="h-4 w-4" />
-              PDF
+              <span className="hidden sm:inline">PDF</span>
             </Button>
             <Button variant="outline" size="sm" className="gap-2" onClick={handleExportExcel}>
               <FileSpreadsheet className="h-4 w-4" />
-              Excel
+              <span className="hidden sm:inline">Excel</span>
             </Button>
             <ManageMagnetsDialog
               magnets={magnets}
               onAdd={handleAddMagnet}
               onDelete={handleDeleteMagnet}
+              compact
             />
             <NewRecordDialog
               open={open}
               onOpenChange={setOpen}
               onAdd={handleAdd}
               equipments={equipmentNames}
+              compact
             />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-6 py-8">
+      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
         {/* Filter tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -643,7 +645,7 @@ export function Dashboard() {
         </Card>
 
         <footer className="pt-2 text-center text-xs text-muted-foreground">
-          Nutrimilho • Sistema interno de gestão da qualidade
+          © 2026 Nutrimilho - (Novaes Tech) | Todos os direitos reservados
         </footer>
       </main>
     </div>
@@ -761,7 +763,7 @@ function NewRecordDialog({
             Gaveta de resíduos do imã — 1x por turno (cada final de turno).
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={submit} className="grid grid-cols-2 gap-4">
+        <form onSubmit={submit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="date">Data</Label>
             <Input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
@@ -800,7 +802,7 @@ function NewRecordDialog({
               </SelectContent>
             </Select>
           </div>
-          <div className="col-span-2 space-y-1.5">
+          <div className="sm:col-span-2 space-y-1.5">
             <Label htmlFor="rc">Responsável pela limpeza</Label>
             <Input
               id="rc"
@@ -830,7 +832,7 @@ function NewRecordDialog({
               placeholder="Qualidade"
             />
           </div>
-          <div className="col-span-2 space-y-1.5">
+          <div className="sm:col-span-2 space-y-1.5">
             <Label htmlFor="note">Observações (opcional)</Label>
             <Input
               id="note"
@@ -839,7 +841,7 @@ function NewRecordDialog({
               placeholder="Ex.: resíduo excessivo, ação corretiva..."
             />
           </div>
-          <DialogFooter className="col-span-2">
+          <DialogFooter className="sm:col-span-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
